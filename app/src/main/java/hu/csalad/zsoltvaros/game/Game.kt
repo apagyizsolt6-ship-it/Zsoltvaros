@@ -20,6 +20,8 @@ data class Player(
     val pawn: Int = 0,
     val color: Int = 0,
     val bot: BotLevel? = null,
+    /** Ideiglenesen gép játszik helyette. */
+    val away: Boolean = false,
     val cash: Int = Game.START_CASH,
     val pos: Int = 0,
     val forward: Boolean = true,

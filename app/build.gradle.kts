@@ -57,6 +57,8 @@ android {
         jvmTarget = "17"
     }
 
+    testOptions.unitTests.isIncludeAndroidResources = true
+
     buildFeatures {
         compose = true
         buildConfig = true
@@ -83,9 +85,14 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0")
 
     testImplementation("junit:junit:4.13.2")
+    // A képernyőket a tesztek ki is rajzolják (build/reports/kepek)
+    testImplementation("org.robolectric:robolectric:4.14.1")
+    testImplementation(platform("androidx.compose:compose-bom:2024.12.01"))
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
 
-// A küldetések mért teljesítési aránya így látszik a GitHub naplójában
+// A gépi partik mérései így látszanak a GitHub naplójában
 tasks.withType<Test> {
     testLogging { showStandardStreams = true }
 }
