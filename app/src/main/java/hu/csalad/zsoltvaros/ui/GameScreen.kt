@@ -145,18 +145,21 @@ private fun Header(game: Game, code: String, onMenu: () -> Unit) {
 
 @Composable
 private fun PlayerRow(game: Game, uid: String, missing: Set<String>, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    // Négyen egyszerre elférnek, öt-hat játékosnál oldalra lehet húzni
+    val few = game.players.size <= 4
+    val row = if (few) Modifier.fillMaxWidth() else Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
+    Row(row.padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         game.players.forEach { p ->
             val active = p.id in game.actors
             Surface(
-                Modifier.clickable(onClick = onClick).alpha(if (p.out) 0.5f else 1f), RoundedCornerShape(10.dp),
+                (if (few) Modifier.weight(1f) else Modifier).clickable(onClick = onClick).alpha(if (p.out) 0.5f else 1f), RoundedCornerShape(10.dp),
                 color = if (active) PaleGold else Ivory, contentColor = Ink, border = BorderStroke(if (active) 3.dp else 2.dp, pawnColors[p.pawn])
             ) {
-                Row(Modifier.padding(6.dp, 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Image(painterResource(pawnImages[p.pawn]), null, Modifier.height(32.dp))
-                    Column(Modifier.padding(start = 5.dp)) {
-                        Text(if (p.id == uid) "Te" else p.name.removeSuffix(" (gép)"), fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1, lineHeight = 16.sp)
-                        val state = when { p.out -> "ellenőr"; p.away || p.id in missing -> "gép játszik"; else -> "${p.cash} M Ft" }
+                Row(Modifier.padding(4.dp, 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Image(painterResource(pawnImages[p.pawn]), null, Modifier.height(28.dp))
+                    Column(Modifier.padding(start = 3.dp)) {
+                        Text(if (p.id == uid) "Te" else p.name.removeSuffix(" (gép)"), fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1, lineHeight = 16.sp, overflow = TextOverflow.Ellipsis)
+                        val state = when { p.out -> "ellenőr"; p.away || p.id in missing -> "gépi"; else -> "${p.cash} M" }
                         Text(state, fontSize = 13.sp, maxLines = 1, lineHeight = 16.sp)
                     }
                 }
@@ -501,7 +504,7 @@ private fun Standings(game: Game, isHost: Boolean, enabled: Boolean, onAgain: ()
     (if (over) game.ranking else game.players).forEachIndexed { index, p ->
         Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Image(painterResource(pawnImages[p.pawn]), null, Modifier.height(46.dp))
-            Column(Modifier.weight(1f).padding(start = 10.dp)) {
+            Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
                 Text((if (over) "${index + 1}. " else "") + p.name, fontWeight = FontWeight.Bold)
                 Text("${p.cash} millió · ${game.lotsOf(p.id).size} telek · ${p.cards.size} zsebkártya" + if (p.loan) " · kölcsön" else "", fontSize = 13.sp, color = Soft)
                 if (over) Text("${p.mission?.title}: ${if (p.missionDone) "teljesítve" else "nem sikerült"}", fontSize = 13.sp)
