@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "189626252336",
+    "project_id": "zsoltvaros-60b45",
+    "storage_bucket": "zsoltvaros-60b45.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:189626252336:android:e216a5c80f8858883f41f5",
+        "android_client_info": {
+          "package_name": "hu.csalad.zsoltvaros"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBSbJJkQTbC0vBF-Sj3kbCsq0SJ0NIiA_k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
