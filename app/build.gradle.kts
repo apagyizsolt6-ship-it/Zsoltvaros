@@ -36,7 +36,7 @@ android {
         signingConfigs.create("release") {
             storeFile = file(signingKeystore)
             storePassword = System.getenv("SIGNING_PASSWORD")
-            keyAlias = "golvaros" // ugyanaz a kulcs, mint a Gólvárosnál
+            keyAlias = "zsoltvaros"
             keyPassword = System.getenv("SIGNING_PASSWORD")
         }
     }
