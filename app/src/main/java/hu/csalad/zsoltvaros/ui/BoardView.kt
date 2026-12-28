@@ -66,7 +66,7 @@ fun BoardView(game: Game, onField: (Int) -> Unit, modifier: Modifier = Modifier)
                     state?.building?.let {
                         Image(
                             painterResource(it.image), it.title,
-                            Modifier.align(Alignment.TopCenter).padding(top = unit * 3.4f).size(unit * 24, unit * 21.5f)
+                            Modifier.align(Alignment.TopCenter).padding(top = unit * 3.4f).size(unit * 31, unit * 21.5f)
                                 .background(Ivory).padding(unit * 0.5f)
                         )
                     }
